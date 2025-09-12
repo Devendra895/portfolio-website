@@ -1,39 +1,13 @@
-// Typing effect for #typing-text
+// Smooth scroll for buttons/links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    target.scrollIntoView({
+      behavior: 'smooth'
+    });
+  });
+});
 
-const roles = [
-  "Aspiring Web Developer",
-  "Python Programmer",
-  "Tech Enthusiast",
-  "Problem Solver"
-];
+// Optional: You can add more interactive JS later
 
-let i = 0;
-let j = 0;
-let isDeleting = false;
-let currentRole = "";
-let typingSpeed = 100;
-
-function typeEffect() {
-  currentRole = roles[i];
-
-  if (isDeleting) {
-    j--;
-  } else {
-    j++;
-  }
-
-  document.getElementById("typing-text").textContent = currentRole.substring(0, j);
-
-  if (!isDeleting && j === currentRole.length) {
-    isDeleting = true;
-    setTimeout(typeEffect, 1000); // pause at end
-  } else if (isDeleting && j === 0) {
-    isDeleting = false;
-    i = (i + 1) % roles.length;
-    setTimeout(typeEffect, 300); // pause before typing next word
-  } else {
-    setTimeout(typeEffect, isDeleting ? 50 : typingSpeed);
-  }
-}
-
-window.onload = typeEffect;
